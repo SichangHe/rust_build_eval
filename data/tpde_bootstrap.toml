@@ -1,0 +1,17 @@
+change-id = "ignore"
+llvm.tpde = true
+llvm.download-ci-llvm = false
+llvm.link-shared = true
+llvm.targets = "X86"
+llvm.experimental-targets = ""
+llvm.assertions = false
+build.submodules = true
+build.docs = false
+build.extended = false
+rust.channel = "nightly"
+rust.jemalloc = true
+rust.lld = false
+rust.debug-assertions = false
+rust.debuginfo-level = 0
+target.x86_64-unknown-linux-gnu.cc = "gcc-13"
+target.x86_64-unknown-linux-gnu.cxx = "g++-13"

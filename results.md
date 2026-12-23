@@ -163,3 +163,67 @@ Question: does wild 0.10.0 (x86_64 release tarball, SHA-256 `641265506a7c06cfb03
 - default and wild each ran the suites once (plus the reruns above)
 - tests do not prove runtime equivalence of every binary; `-Clink-self-contained`, static/musl targets, `--target` cross builds, and `cdylib`s beyond the fixture were not tested
 - wild's README still advises lld/GNU ld for production, hence dev profile only
+
+# Round 4: TPDE code generation
+
+(authored by agents) Question: does TPDE, a fast replacement for LLVM's machine-code generation in debug builds, make our Rust builds faster? Dec 22 2026.
+
+Answer: not usefully today.
+- cold builds: 9-11% faster than LLVM on the same compiler; 11-13% with rust-lang/rust#166135 (generates LLVM IR in parallel) added
+- edits: between 7% faster and 1% slower; the larger gains are on webapp, 33-50 ms at the median
+- our local compiler loses more than TPDE gains: stock nightly with LLVM beats local #166135 + TPDE, which takes 13-22% longer on cold builds and 6-11% longer on code-changing edits
+- unmodified TPDE cannot build rustls (see Defects)
+
+## Method
+- compilers: rust-lang/rust 7e1da703d5746375a7ec01669c778dc0e2246c35 (`main`), and the same plus the diff of #166135 at 3c4a0b06fb479bf2907c9cf89f24e91a6785bc37 (`pr`); stage 1, one shared LLVM 23.1.8 (X86 only), `data/tpde_bootstrap.toml`
+- workloads: amh 684beefc1135dbff19e8abf53b310ac4284fd3b0, teamtype f422ecf4544c152d74dc63f6dd10506e1d2890bc, rustls 2b55f63f9842bd9d410044badfa77ebd5316ac27, webapp from seamless_rust_setup 9c2ce812f867197c8c1b95182e44dc75e4d6eca7
+- reference `nightly`: nightly-2026-12-22 (bd0fb336e8ff18611c2743d68fd5ae792664e3d8), LLVM 23.1.8
+- all arms: `-Zthreads=8`, wild 0.10.0, `line-tables-only`, split debuginfo off, same cargo, CPUs 72-79 at idle priority, order shuffled; other jobs ran on the host (load 34-67 in the main run)
+- compare TPDE and LLVM only within one compiler: a local stage 1 is less optimized than a released nightly
+- `scripts/tpde.py`: 5 trials; each is a cold build, 1 discarded edit, then 4 edits per file, each appending an unused function. A session restart separated trials 0-1 from 2-4
+- `scripts/tpde_code_edits.py`: rustc emits no code for unused functions, so this changes a statement in a function in use: 20 edits per arm from one cold build, then 5 with `-Ztime-passes`
+- raw: `data/raw_tpde_{A,code}.csv`; medians, spread, CPU time and memory: `data/analysis_tpde.txt`
+
+## Results
+Time with TPDE / time with LLVM (median of paired ratios, 95% bootstrap interval):
+
+| cold build | main | #166135 |
+|---|---|---|
+| amh | 0.893 [0.854, 0.923] | 0.867 [0.847, 0.900] |
+| teamtype | 0.888 [0.851, 0.914] | 0.893 [0.884, 0.966] |
+| rustls | 0.908 [0.854, 0.917] | 0.878 [0.825, 0.905] |
+| webapp | 0.914 [0.870, 0.930] | 0.891 [0.868, 1.013] |
+
+| code-changing edit | main | #166135 |
+|---|---|---|
+| amh | 0.990 [0.951, 1.001] | 0.992 [0.967, 1.022] |
+| teamtype | 1.009 [1.004, 1.015] | 1.011 [1.001, 1.016] |
+| rustls | 0.985 [0.955, 1.012] | 0.967 [0.908, 1.004] |
+| webapp | 0.961 [0.920, 0.984] | 0.928 [0.904, 0.953] |
+
+- #166135 alone, with LLVM: cold 0.93-1.00 of main, code-changing edits 0.99-1.02
+- cold-build CPU time falls 14-18% with TPDE; the largest single process uses 1-13% less memory
+- TPDE binaries are 12-27% larger (rustls example: 1% smaller)
+
+## Why edits barely improve
+`data/passes_code.csv` (passes overlap, so they do not add up):
+- amh: TPDE cuts `LLVM_passes` from 242 to 40 ms, but the whole code generation phase does not shrink (467 vs 485 ms) and the edit takes the same time
+- teamtype, rustls: `LLVM_passes` hardly changes (119 vs 118 ms, 262 vs 238 ms). Likely cause, not checked for these exact edits: the edited unit falls back to LLVM
+
+## Did TPDE run?
+- yes: `-Zllvm-tpde=only` compiled 162 of 169 amh crates, 462 of 535 teamtype, 82 of 90 webapp (`scripts/tpde_audit.sh`, `data/tpde_audit.csv`). The others have at least one unit that falls back to LLVM, including parts of `app`, `teamtypev` and `rustls`. The rustls count (156 of 173) is from a build that then failed to link, before the fix below
+- fallback causes seen in webapp: `switch` on 128-bit integers, SIMD intrinsics, some inline assembly
+- every timed build succeeded and every checked binary ran (`--help`, `--version` or similar; test suites were not run)
+
+## Defects and local changes
+All in `data/tpde_local.diff`, on TPDE 050927ee81dc11a9e599fa2524ff0eef16daf51a. Not reported upstream.
+- TPDE keeps the `\x01` prefix that marks a symbol name as final, so names set with `#[link_name = "\u{1}..."]` do not link. aws-lc-sys does this, so rustls failed with `Undefined symbol`. Fixed with LLVM's `dropLLVMManglingEscape`; all timings include the fix
+- build only: a missing `__has_feature` fallback for GCC, and x86-64 as the only TPDE target because our LLVM has only X86
+
+## Limits
+- 8 frontend threads everywhere; our installed settings use 1, so no arm equals today's setup
+- unknown: whether TPDE inside an official, fully optimized nightly would gain more or less than here
+- one machine, x86-64; one edit site per repo for code-changing edits, and its intervals cover one build state only
+
+## Cost of the compilers
+16 jobs: LLVM plus the first rustc 14 min (stopped at TPDE), TPDE and the rest of `main` about 5 min over two runs, `pr` 3 min. Largest single process 2.3 GB; whole scratch directory 11 GB at the end.

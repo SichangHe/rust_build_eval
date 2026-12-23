@@ -1,0 +1,54 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ab1fee1..f687f06 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -101,7 +101,7 @@ else ()
+ endif ()
+ 
+ # CAUTION: This option is untested and it is recommended to always use all available targets
+-set(TPDE_TARGETS "x86_64;aarch64" CACHE STRING "Target architectures: x86_64;aarch64 (semicolon-separated)")
++set(TPDE_TARGETS "x86_64" CACHE STRING "Target architectures: x86_64;aarch64 (semicolon-separated)")
+ set(_allowed_archs "x86_64" "aarch64")
+ foreach(arch IN LISTS TPDE_TARGETS)
+     list(FIND _allowed_archs "${arch}" _idx)
+diff --git a/tpde-llvm/src/LLVMAdaptor.hpp b/tpde-llvm/src/LLVMAdaptor.hpp
+index 3ab7728..225ef04 100644
+--- a/tpde-llvm/src/LLVMAdaptor.hpp
++++ b/tpde-llvm/src/LLVMAdaptor.hpp
+@@ -243,7 +243,7 @@ struct LLVMAdaptor {
+   [[nodiscard]] auto funcs_to_compile() const { return funcs(); }
+ 
+   [[nodiscard]] static std::string_view func_link_name(const IRFuncRef func) {
+-    return func->getName();
++    return llvm::GlobalValue::dropLLVMManglingEscape(func->getName());
+   }
+ 
+   [[nodiscard]] static bool func_extern(const IRFuncRef func) {
+diff --git a/tpde-llvm/src/LLVMCompilerBase.hpp b/tpde-llvm/src/LLVMCompilerBase.hpp
+index ccbd741..76a5820 100644
+--- a/tpde-llvm/src/LLVMCompilerBase.hpp
++++ b/tpde-llvm/src/LLVMCompilerBase.hpp
+@@ -880,7 +880,7 @@ bool LLVMCompilerBase<Adaptor, Derived, Config>::hook_post_func_sym_init() {
+     }
+ 
+     // TODO: name mangling
+-    llvm::StringRef name = gv.getName();
++    llvm::StringRef name = llvm::GlobalValue::dropLLVMManglingEscape(gv.getName());
+ 
+     if (linkage == llvm::GlobalValue::AppendingLinkage) [[unlikely]] {
+       if (name == "llvm.used") {
+diff --git a/tpde/include/tpde/util/AddressSanitizer.hpp b/tpde/include/tpde/util/AddressSanitizer.hpp
+index 01230c2..e2c80f1 100644
+--- a/tpde/include/tpde/util/AddressSanitizer.hpp
++++ b/tpde/include/tpde/util/AddressSanitizer.hpp
+@@ -4,6 +4,10 @@
+ 
+ #include <cstddef>
+ 
++#ifndef __has_feature
++  #define __has_feature(x) 0
++#endif
++
+ #if __has_feature(address_sanitizer) || defined(__SANITIZE_ADDRESS__)
+   #define TPDE_ASAN_BUILD
+ extern "C" void __asan_poison_memory_region(void const volatile *p,

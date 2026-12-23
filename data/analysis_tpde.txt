@@ -1,0 +1,506 @@
+
+agent_managers cold_cpu_s
+  main_llvm     median     143.4  IQR 142.2-145.1  n=5
+  main_tpde     median     118.7  IQR 116.8-119.1  n=5
+  nightly_llvm  median      95.0  IQR 94.6-95.5  n=5
+  pr_llvm       median     139.5  IQR 138.4-143.6  n=5
+  pr_tpde       median     116.9  IQR 114.3-120.6  n=5
+  main_tpde/main_llvm: x0.820 [0.810, 0.834] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.835 [0.824, 0.844] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.975 [0.966, 1.005] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.506 [1.500, 1.529] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.239 [1.194, 1.288] over 5 trials (edit_code: edits)
+
+agent_managers cold_maxrss_mb
+  main_llvm     median     862.0  IQR 851.0-871.0  n=5
+  main_tpde     median     747.0  IQR 742.5-749.5  n=5
+  nightly_llvm  median     817.0  IQR 815.0-831.5  n=5
+  pr_llvm       median     843.0  IQR 835.0-854.5  n=5
+  pr_tpde       median     761.0  IQR 758.5-763.5  n=5
+  main_tpde/main_llvm: x0.867 [0.843, 0.882] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.907 [0.880, 0.911] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.980 [0.952, 1.013] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.058 [1.020, 1.061] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x0.931 [0.909, 0.940] over 5 trials (edit_code: edits)
+
+agent_managers cold_ms
+  main_llvm     median   23728.0  IQR 23540.5-24743.0  n=5
+  main_tpde     median   21468.0  IQR 21016.0-21932.5  n=5
+  nightly_llvm  median   16709.0  IQR 16249.0-16835.5  n=5
+  pr_llvm       median   22101.0  IQR 21786.0-23229.0  n=5
+  pr_tpde       median   19448.0  IQR 18458.0-20531.0  n=5
+  main_tpde/main_llvm: x0.893 [0.854, 0.923] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.867 [0.847, 0.900] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.929 [0.917, 0.949] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.457 [1.420, 1.483] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.174 [1.102, 1.266] over 5 trials (edit_code: edits)
+
+agent_managers edit_code_cpu_s
+  main_llvm     median       2.1  IQR 2.1-2.2  n=20
+  main_tpde     median       1.9  IQR 1.9-2.0  n=20
+  nightly_llvm  median       1.9  IQR 1.8-1.9  n=20
+  pr_llvm       median       2.1  IQR 2.1-2.2  n=20
+  pr_tpde       median       1.9  IQR 1.9-2.0  n=20
+  main_tpde/main_llvm: x0.908 [0.898, 0.928] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.913 [0.900, 0.927] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.997 [0.979, 1.010] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.155 [1.135, 1.180] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.046 [1.038, 1.061] over 20 trials (edit_code: edits)
+
+agent_managers edit_code_maxrss_mb
+  main_llvm     median     467.0  IQR 466.0-473.8  n=20
+  main_tpde     median     461.0  IQR 451.5-462.0  n=20
+  nightly_llvm  median     439.0  IQR 436.0-444.8  n=20
+  pr_llvm       median     467.0  IQR 466.0-475.0  n=20
+  pr_tpde       median     454.0  IQR 450.0-462.0  n=20
+  main_tpde/main_llvm: x0.973 [0.969, 0.985] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.970 [0.963, 0.980] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.001 [0.998, 1.004] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.065 [1.062, 1.071] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.034 [1.025, 1.052] over 20 trials (edit_code: edits)
+
+agent_managers edit_code_ms
+  main_llvm     median    1870.5  IQR 1779.0-1914.5  n=20
+  main_tpde     median    1813.0  IQR 1775.5-1835.5  n=20
+  nightly_llvm  median    1647.0  IQR 1589.8-1695.2  n=20
+  pr_llvm       median    1803.5  IQR 1760.2-1875.5  n=20
+  pr_tpde       median    1790.0  IQR 1749.5-1856.8  n=20
+  main_tpde/main_llvm: x0.990 [0.951, 1.001] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.992 [0.969, 1.022] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.990 [0.952, 1.009] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.114 [1.098, 1.170] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.099 [1.072, 1.121] over 20 trials (edit_code: edits)
+
+agent_managers edit_leaf_cpu_s
+  main_llvm     median       1.8  IQR 1.7-1.8  n=20
+  main_tpde     median       1.8  IQR 1.8-1.8  n=20
+  nightly_llvm  median       1.6  IQR 1.5-1.6  n=20
+  pr_llvm       median       1.7  IQR 1.7-1.8  n=20
+  pr_tpde       median       1.8  IQR 1.7-1.8  n=20
+  main_tpde/main_llvm: x1.009 [1.000, 1.017] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.989 [0.974, 1.023] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.997 [0.969, 1.027] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.125 [1.098, 1.148] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.122 [1.113, 1.127] over 5 trials (edit_code: edits)
+
+agent_managers edit_leaf_maxrss_mb
+  main_llvm     median     444.5  IQR 439.0-456.0  n=20
+  main_tpde     median     441.5  IQR 431.0-448.0  n=20
+  nightly_llvm  median     424.5  IQR 412.0-430.0  n=20
+  pr_llvm       median     446.0  IQR 438.0-456.0  n=20
+  pr_tpde       median     438.0  IQR 436.0-448.0  n=20
+  main_tpde/main_llvm: x0.983 [0.982, 0.988] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.983 [0.981, 1.001] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.001 [0.989, 1.022] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.060 [1.037, 1.076] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.042 [1.042, 1.044] over 5 trials (edit_code: edits)
+
+agent_managers edit_leaf_ms
+  main_llvm     median    1691.0  IQR 1626.2-1741.5  n=20
+  main_tpde     median    1667.0  IQR 1633.0-1734.8  n=20
+  nightly_llvm  median    1515.5  IQR 1456.5-1570.0  n=20
+  pr_llvm       median    1667.5  IQR 1605.8-1760.2  n=20
+  pr_tpde       median    1648.5  IQR 1565.5-1712.5  n=20
+  main_tpde/main_llvm: x1.003 [0.990, 1.011] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.972 [0.953, 0.989] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.000 [0.966, 1.028] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.111 [1.087, 1.144] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.074 [1.068, 1.103] over 5 trials (edit_code: edits)
+
+rustls--rustls cold_cpu_s
+  main_llvm     median     169.1  IQR 168.6-175.6  n=5
+  main_tpde     median     143.6  IQR 143.4-144.7  n=5
+  nightly_llvm  median     123.0  IQR 121.1-127.3  n=5
+  pr_llvm       median     166.7  IQR 165.6-176.4  n=5
+  pr_tpde       median     140.9  IQR 140.7-144.8  n=5
+  main_tpde/main_llvm: x0.848 [0.822, 0.855] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.844 [0.813, 0.863] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.988 [0.979, 1.021] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.381 [1.375, 1.396] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.159 [1.116, 1.164] over 5 trials (edit_code: edits)
+
+rustls--rustls cold_maxrss_mb
+  main_llvm     median     486.0  IQR 483.0-488.0  n=5
+  main_tpde     median     481.0  IQR 475.0-486.0  n=5
+  nightly_llvm  median     460.0  IQR 457.5-461.5  n=5
+  pr_llvm       median     505.0  IQR 497.0-508.0  n=5
+  pr_tpde       median     493.0  IQR 492.0-494.5  n=5
+  main_tpde/main_llvm: x0.986 [0.975, 1.012] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.976 [0.969, 0.998] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.035 [1.025, 1.045] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.057 [1.050, 1.066] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.071 [1.067, 1.081] over 5 trials (edit_code: edits)
+
+rustls--rustls cold_ms
+  main_llvm     median   28071.0  IQR 27856.5-30111.0  n=5
+  main_tpde     median   25442.0  IQR 25373.5-25836.0  n=5
+  nightly_llvm  median   22142.0  IQR 21769.0-23683.5  n=5
+  pr_llvm       median   28148.0  IQR 27595.5-30937.0  n=5
+  pr_tpde       median   24722.0  IQR 24513.5-25988.0  n=5
+  main_tpde/main_llvm: x0.908 [0.854, 0.917] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.878 [0.825, 0.905] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.997 [0.985, 1.057] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.278 [1.262, 1.281] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.132 [1.038, 1.138] over 5 trials (edit_code: edits)
+
+rustls--rustls edit_code_cpu_s
+  main_llvm     median       4.0  IQR 3.9-4.1  n=20
+  main_tpde     median       4.0  IQR 3.9-4.1  n=20
+  nightly_llvm  median       3.6  IQR 3.5-3.7  n=20
+  pr_llvm       median       4.0  IQR 4.0-4.0  n=20
+  pr_tpde       median       4.0  IQR 3.9-4.1  n=20
+  main_tpde/main_llvm: x0.994 [0.971, 1.018] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.998 [0.988, 1.016] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.999 [0.988, 1.017] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.113 [1.088, 1.147] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.118 [1.098, 1.156] over 20 trials (edit_code: edits)
+
+rustls--rustls edit_code_maxrss_mb
+  main_llvm     median     338.0  IQR 336.0-345.0  n=20
+  main_tpde     median     329.0  IQR 327.2-337.0  n=20
+  nightly_llvm  median     308.0  IQR 307.0-313.0  n=20
+  pr_llvm       median     336.5  IQR 335.0-344.0  n=20
+  pr_tpde       median     327.0  IQR 326.0-335.8  n=20
+  main_tpde/main_llvm: x0.976 [0.971, 0.979] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.973 [0.966, 0.976] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.996 [0.983, 1.003] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.098 [1.087, 1.109] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.062 [1.059, 1.069] over 20 trials (edit_code: edits)
+
+rustls--rustls edit_code_ms
+  main_llvm     median    1898.5  IQR 1813.5-2019.0  n=20
+  main_tpde     median    1851.5  IQR 1800.0-1975.2  n=20
+  nightly_llvm  median    1778.5  IQR 1654.5-1862.5  n=20
+  pr_llvm       median    1986.5  IQR 1878.0-2039.0  n=20
+  pr_tpde       median    1854.0  IQR 1828.0-1912.0  n=20
+  main_tpde/main_llvm: x0.985 [0.955, 1.012] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.967 [0.908, 1.002] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.020 [0.977, 1.074] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.087 [1.042, 1.114] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.057 [1.017, 1.102] over 20 trials (edit_code: edits)
+
+rustls--rustls edit_leaf_cpu_s
+  main_llvm     median       0.3  IQR 0.3-0.3  n=20
+  main_tpde     median       0.3  IQR 0.3-0.3  n=20
+  nightly_llvm  median       0.3  IQR 0.3-0.3  n=20
+  pr_llvm       median       0.3  IQR 0.3-0.3  n=20
+  pr_tpde       median       0.3  IQR 0.3-0.3  n=20
+  main_tpde/main_llvm: x0.984 [0.968, 1.034] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x1.000 [0.938, 1.017] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.985 [0.968, 1.000] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.068 [1.033, 1.103] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.034 [1.033, 1.036] over 5 trials (edit_code: edits)
+
+rustls--rustls edit_leaf_maxrss_mb
+  main_llvm     median     143.0  IQR 143.0-144.0  n=20
+  main_tpde     median     135.0  IQR 135.0-136.0  n=20
+  nightly_llvm  median     116.0  IQR 115.0-117.0  n=20
+  pr_llvm       median     143.0  IQR 142.0-144.0  n=20
+  pr_tpde       median     136.0  IQR 135.2-137.0  n=20
+  main_tpde/main_llvm: x0.944 [0.934, 0.958] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.951 [0.948, 0.958] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.993 [0.986, 1.003] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.236 [1.229, 1.241] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.172 [1.162, 1.174] over 5 trials (edit_code: edits)
+
+rustls--rustls edit_leaf_ms
+  main_llvm     median     310.0  IQR 290.2-326.8  n=20
+  main_tpde     median     301.0  IQR 291.2-317.8  n=20
+  nightly_llvm  median     301.0  IQR 287.2-314.5  n=20
+  pr_llvm       median     302.5  IQR 295.5-315.5  n=20
+  pr_tpde       median     300.5  IQR 288.8-309.5  n=20
+  main_tpde/main_llvm: x0.988 [0.974, 1.007] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.980 [0.968, 1.000] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.010 [0.997, 1.019] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.049 [1.006, 1.082] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.010 [0.997, 1.041] over 5 trials (edit_code: edits)
+
+rustls--rustls edit_wide_cpu_s
+  main_llvm     median       4.0  IQR 4.0-4.1  n=20
+  main_tpde     median       4.0  IQR 3.9-4.0  n=20
+  nightly_llvm  median       3.5  IQR 3.4-3.6  n=20
+  pr_llvm       median       4.0  IQR 3.9-4.1  n=20
+  pr_tpde       median       4.0  IQR 3.9-4.1  n=20
+  main_tpde/main_llvm: x0.984 [0.955, 0.998] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x1.002 [0.995, 1.010] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.992 [0.971, 1.003] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.140 [1.137, 1.163] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.127 [1.115, 1.140] over 5 trials (edit_code: edits)
+
+rustls--rustls edit_wide_maxrss_mb
+  main_llvm     median     321.5  IQR 319.2-329.0  n=20
+  main_tpde     median     322.0  IQR 320.0-329.8  n=20
+  nightly_llvm  median     298.5  IQR 297.2-301.5  n=20
+  pr_llvm       median     321.5  IQR 320.0-328.5  n=20
+  pr_tpde       median     321.0  IQR 319.0-329.8  n=20
+  main_tpde/main_llvm: x1.000 [0.995, 1.017] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.998 [0.994, 1.003] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.998 [0.997, 1.009] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.076 [1.074, 1.099] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.078 [1.072, 1.104] over 5 trials (edit_code: edits)
+
+rustls--rustls edit_wide_ms
+  main_llvm     median    1921.0  IQR 1820.2-2027.8  n=20
+  main_tpde     median    1882.0  IQR 1808.5-1909.5  n=20
+  nightly_llvm  median    1667.0  IQR 1638.5-1811.5  n=20
+  pr_llvm       median    1963.0  IQR 1812.8-2012.2  n=20
+  pr_tpde       median    1924.0  IQR 1761.0-1974.0  n=20
+  main_tpde/main_llvm: x0.967 [0.932, 0.988] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.985 [0.951, 1.006] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.006 [0.979, 1.021] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.118 [1.091, 1.138] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.103 [1.082, 1.130] over 5 trials (edit_code: edits)
+
+teamtype--teamtype cold_cpu_s
+  main_llvm     median     466.4  IQR 453.8-467.6  n=5
+  main_tpde     median     391.3  IQR 390.5-394.0  n=5
+  nightly_llvm  median     311.5  IQR 308.6-314.3  n=5
+  pr_llvm       median     449.9  IQR 443.2-455.4  n=5
+  pr_tpde       median     390.1  IQR 383.7-393.9  n=5
+  main_tpde/main_llvm: x0.848 [0.835, 0.862] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.858 [0.851, 0.897] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.984 [0.936, 0.995] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.483 [1.459, 1.500] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.248 [1.234, 1.270] over 5 trials (edit_code: edits)
+
+teamtype--teamtype cold_maxrss_mb
+  main_llvm     median     920.0  IQR 914.5-931.5  n=5
+  main_tpde     median     892.0  IQR 890.0-901.5  n=5
+  nightly_llvm  median     909.0  IQR 903.5-910.0  n=5
+  pr_llvm       median     929.0  IQR 921.0-932.5  n=5
+  pr_tpde       median     901.0  IQR 899.0-904.5  n=5
+  main_tpde/main_llvm: x0.968 [0.953, 0.991] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.972 [0.966, 0.981] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.007 [0.995, 1.015] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.012 [1.002, 1.039] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x0.990 [0.990, 1.000] over 5 trials (edit_code: edits)
+
+teamtype--teamtype cold_ms
+  main_llvm     median   67849.0  IQR 65612.0-69344.5  n=5
+  main_tpde     median   59736.0  IQR 59302.0-60664.5  n=5
+  nightly_llvm  median   48088.0  IQR 47201.5-48790.5  n=5
+  pr_llvm       median   64601.0  IQR 63365.0-66216.0  n=5
+  pr_tpde       median   58945.0  IQR 57549.0-59996.5  n=5
+  main_tpde/main_llvm: x0.888 [0.851, 0.914] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.893 [0.884, 0.966] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.969 [0.893, 0.997] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.406 [1.360, 1.453] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.212 [1.199, 1.261] over 5 trials (edit_code: edits)
+
+teamtype--teamtype edit_code_cpu_s
+  main_llvm     median       3.6  IQR 3.5-3.6  n=20
+  main_tpde     median       3.6  IQR 3.5-3.6  n=20
+  nightly_llvm  median       3.2  IQR 3.2-3.2  n=20
+  pr_llvm       median       3.6  IQR 3.5-3.6  n=20
+  pr_tpde       median       3.6  IQR 3.5-3.6  n=20
+  main_tpde/main_llvm: x0.997 [0.992, 1.006] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x1.004 [0.999, 1.013] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.997 [0.988, 1.004] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.117 [1.109, 1.124] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.119 [1.114, 1.130] over 20 trials (edit_code: edits)
+
+teamtype--teamtype edit_code_maxrss_mb
+  main_llvm     median     604.5  IQR 603.0-606.0  n=20
+  main_tpde     median     605.0  IQR 604.2-606.0  n=20
+  nightly_llvm  median     578.0  IQR 577.0-579.0  n=20
+  pr_llvm       median     604.0  IQR 603.0-605.0  n=20
+  pr_tpde       median     604.0  IQR 602.2-606.0  n=20
+  main_tpde/main_llvm: x1.002 [0.998, 1.005] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.998 [0.998, 1.001] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.998 [0.998, 1.000] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.045 [1.042, 1.049] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.047 [1.043, 1.049] over 20 trials (edit_code: edits)
+
+teamtype--teamtype edit_code_ms
+  main_llvm     median    2813.5  IQR 2799.8-2840.8  n=20
+  main_tpde     median    2846.5  IQR 2827.2-2872.0  n=20
+  nightly_llvm  median    2561.0  IQR 2535.0-2577.2  n=20
+  pr_llvm       median    2814.5  IQR 2795.0-2828.2  n=20
+  pr_tpde       median    2844.5  IQR 2816.8-2860.2  n=20
+  main_tpde/main_llvm: x1.009 [1.004, 1.015] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x1.011 [1.001, 1.016] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.000 [0.993, 1.005] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.102 [1.091, 1.109] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.108 [1.096, 1.123] over 20 trials (edit_code: edits)
+
+teamtype--teamtype edit_leaf_cpu_s
+  main_llvm     median       1.4  IQR 1.3-1.4  n=20
+  main_tpde     median       1.4  IQR 1.4-1.4  n=20
+  nightly_llvm  median       1.3  IQR 1.2-1.3  n=20
+  pr_llvm       median       1.3  IQR 1.3-1.4  n=20
+  pr_tpde       median       1.4  IQR 1.3-1.4  n=20
+  main_tpde/main_llvm: x1.003 [1.000, 1.011] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x1.022 [1.015, 1.030] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.989 [0.982, 1.004] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.094 [1.080, 1.123] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.097 [1.086, 1.104] over 5 trials (edit_code: edits)
+
+teamtype--teamtype edit_leaf_maxrss_mb
+  main_llvm     median     416.0  IQR 414.0-417.8  n=20
+  main_tpde     median     417.0  IQR 415.0-418.8  n=20
+  nightly_llvm  median     390.5  IQR 387.5-393.0  n=20
+  pr_llvm       median     416.0  IQR 415.0-418.0  n=20
+  pr_tpde       median     417.0  IQR 415.0-418.0  n=20
+  main_tpde/main_llvm: x1.004 [1.000, 1.005] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x1.000 [0.998, 1.002] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.001 [0.998, 1.005] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.066 [1.065, 1.068] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.067 [1.066, 1.072] over 5 trials (edit_code: edits)
+
+teamtype--teamtype edit_leaf_ms
+  main_llvm     median    1343.5  IQR 1319.5-1450.2  n=20
+  main_tpde     median    1351.5  IQR 1303.2-1417.5  n=20
+  nightly_llvm  median    1328.5  IQR 1224.2-1371.5  n=20
+  pr_llvm       median    1345.0  IQR 1277.8-1446.0  n=20
+  pr_tpde       median    1342.5  IQR 1275.5-1401.5  n=20
+  main_tpde/main_llvm: x0.993 [0.953, 1.001] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.980 [0.969, 0.998] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.974 [0.961, 0.982] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.063 [1.008, 1.076] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.016 [1.007, 1.036] over 5 trials (edit_code: edits)
+
+teamtype--teamtype edit_wide_cpu_s
+  main_llvm     median       3.7  IQR 3.6-3.8  n=20
+  main_tpde     median       3.8  IQR 3.6-3.8  n=20
+  nightly_llvm  median       3.3  IQR 3.2-3.5  n=20
+  pr_llvm       median       3.7  IQR 3.6-3.8  n=20
+  pr_tpde       median       3.7  IQR 3.6-3.7  n=20
+  main_tpde/main_llvm: x1.020 [1.011, 1.033] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x1.000 [0.995, 1.009] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.000 [0.981, 1.001] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.108 [1.076, 1.125] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.095 [1.093, 1.112] over 5 trials (edit_code: edits)
+
+teamtype--teamtype edit_wide_maxrss_mb
+  main_llvm     median     575.0  IQR 572.0-576.0  n=20
+  main_tpde     median     567.0  IQR 564.2-568.0  n=20
+  nightly_llvm  median     551.5  IQR 548.0-553.8  n=20
+  pr_llvm       median     572.0  IQR 570.2-575.0  n=20
+  pr_tpde       median     567.0  IQR 562.5-570.0  n=20
+  main_tpde/main_llvm: x0.987 [0.986, 0.989] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.989 [0.988, 0.993] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.998 [0.993, 1.000] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.042 [1.037, 1.043] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.027 [1.026, 1.031] over 5 trials (edit_code: edits)
+
+teamtype--teamtype edit_wide_ms
+  main_llvm     median    3156.5  IQR 3068.8-3277.5  n=20
+  main_tpde     median    3194.0  IQR 3123.8-3291.5  n=20
+  nightly_llvm  median    2956.5  IQR 2681.2-3079.5  n=20
+  pr_llvm       median    3145.5  IQR 3078.5-3312.5  n=20
+  pr_tpde       median    3107.0  IQR 3009.0-3278.0  n=20
+  main_tpde/main_llvm: x1.008 [1.004, 1.020] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.981 [0.970, 1.013] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.012 [0.988, 1.029] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.084 [1.050, 1.120] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.073 [1.037, 1.122] over 5 trials (edit_code: edits)
+
+webapp cold_cpu_s
+  main_llvm     median      80.7  IQR 79.5-81.4  n=5
+  main_tpde     median      67.7  IQR 67.2-69.5  n=5
+  nightly_llvm  median      53.7  IQR 53.0-55.9  n=5
+  pr_llvm       median      78.0  IQR 77.7-79.3  n=5
+  pr_tpde       median      66.6  IQR 66.1-69.0  n=5
+  main_tpde/main_llvm: x0.854 [0.821, 0.866] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.856 [0.836, 0.896] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.974 [0.950, 0.997] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.487 [1.440, 1.534] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.248 [1.214, 1.257] over 5 trials (edit_code: edits)
+
+webapp cold_maxrss_mb
+  main_llvm     median     538.0  IQR 533.5-539.5  n=5
+  main_tpde     median     514.0  IQR 513.0-521.5  n=5
+  nightly_llvm  median     509.0  IQR 509.0-514.5  n=5
+  pr_llvm       median     547.0  IQR 543.5-556.5  n=5
+  pr_tpde       median     519.0  IQR 517.0-520.0  n=5
+  main_tpde/main_llvm: x0.955 [0.952, 0.979] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.949 [0.925, 0.958] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.015 [1.007, 1.056] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.045 [1.043, 1.061] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.014 [1.006, 1.022] over 5 trials (edit_code: edits)
+
+webapp cold_ms
+  main_llvm     median   12402.0  IQR 12216.0-12549.0  n=5
+  main_tpde     median   11181.0  IQR 10731.0-11574.5  n=5
+  nightly_llvm  median    8584.0  IQR 8416.5-9385.5  n=5
+  pr_llvm       median   11786.0  IQR 11708.5-11973.5  n=5
+  pr_tpde       median   10420.0  IQR 10345.0-11439.5  n=5
+  main_tpde/main_llvm: x0.914 [0.870, 0.930] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.891 [0.868, 1.013] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.950 [0.943, 0.984] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.421 [1.306, 1.467] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.216 [1.189, 1.247] over 5 trials (edit_code: edits)
+
+webapp edit_code_cpu_s
+  main_llvm     median       0.8  IQR 0.7-0.8  n=20
+  main_tpde     median       0.7  IQR 0.7-0.7  n=20
+  nightly_llvm  median       0.6  IQR 0.6-0.7  n=20
+  pr_llvm       median       0.8  IQR 0.7-0.8  n=20
+  pr_tpde       median       0.7  IQR 0.7-0.7  n=20
+  main_tpde/main_llvm: x0.910 [0.892, 0.941] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.896 [0.871, 0.919] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.000 [0.974, 1.042] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.205 [1.164, 1.219] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.062 [1.015, 1.081] over 20 trials (edit_code: edits)
+
+webapp edit_code_maxrss_mb
+  main_llvm     median     249.0  IQR 248.0-249.8  n=20
+  main_tpde     median     247.0  IQR 246.0-247.8  n=20
+  nightly_llvm  median     223.0  IQR 222.0-223.0  n=20
+  pr_llvm       median     247.0  IQR 246.2-248.0  n=20
+  pr_tpde       median     246.0  IQR 246.0-247.0  n=20
+  main_tpde/main_llvm: x0.992 [0.990, 0.996] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.996 [0.992, 0.998] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.992 [0.992, 0.996] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.117 [1.112, 1.121] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.103 [1.103, 1.108] over 20 trials (edit_code: edits)
+
+webapp edit_code_ms
+  main_llvm     median     637.5  IQR 609.2-652.0  n=20
+  main_tpde     median     604.5  IQR 561.0-618.2  n=20
+  nightly_llvm  median     565.5  IQR 520.2-591.8  n=20
+  pr_llvm       median     631.0  IQR 612.0-662.0  n=20
+  pr_tpde       median     580.5  IQR 561.2-601.8  n=20
+  main_tpde/main_llvm: x0.961 [0.920, 0.984] over 20 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.928 [0.904, 0.953] over 20 trials (edit_code: edits)
+  pr_llvm/main_llvm: x1.024 [0.979, 1.048] over 20 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.114 [1.075, 1.146] over 20 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.064 [0.966, 1.098] over 20 trials (edit_code: edits)
+
+webapp edit_leaf_cpu_s
+  main_llvm     median       0.5  IQR 0.5-0.6  n=20
+  main_tpde     median       0.5  IQR 0.5-0.5  n=20
+  nightly_llvm  median       0.5  IQR 0.5-0.5  n=20
+  pr_llvm       median       0.5  IQR 0.5-0.6  n=20
+  pr_tpde       median       0.5  IQR 0.5-0.5  n=20
+  main_tpde/main_llvm: x0.983 [0.964, 1.000] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.981 [0.981, 1.000] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.982 [0.973, 1.009] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.122 [1.098, 1.149] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.083 [1.083, 1.094] over 5 trials (edit_code: edits)
+
+webapp edit_leaf_maxrss_mb
+  main_llvm     median     228.0  IQR 228.0-229.0  n=20
+  main_tpde     median     229.0  IQR 229.0-230.0  n=20
+  nightly_llvm  median     200.0  IQR 200.0-201.0  n=20
+  pr_llvm       median     228.0  IQR 227.0-228.8  n=20
+  pr_tpde       median     229.0  IQR 229.0-230.0  n=20
+  main_tpde/main_llvm: x1.004 [1.000, 1.004] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x1.007 [1.004, 1.009] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.996 [0.996, 0.998] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.140 [1.137, 1.145] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.145 [1.140, 1.150] over 5 trials (edit_code: edits)
+
+webapp edit_leaf_ms
+  main_llvm     median     453.5  IQR 446.5-465.5  n=20
+  main_tpde     median     435.5  IQR 420.2-453.8  n=20
+  nightly_llvm  median     412.5  IQR 403.5-443.0  n=20
+  pr_llvm       median     440.0  IQR 422.5-449.8  n=20
+  pr_tpde       median     429.0  IQR 414.8-446.2  n=20
+  main_tpde/main_llvm: x0.964 [0.949, 0.982] over 5 trials (edit_code: edits)
+  pr_tpde/pr_llvm: x0.971 [0.954, 0.980] over 5 trials (edit_code: edits)
+  pr_llvm/main_llvm: x0.957 [0.949, 1.006] over 5 trials (edit_code: edits)
+  main_llvm/nightly_llvm: x1.094 [1.065, 1.102] over 5 trials (edit_code: edits)
+  pr_tpde/nightly_llvm: x1.034 [0.998, 1.049] over 5 trials (edit_code: edits)
+
+nonzero exit codes: none
